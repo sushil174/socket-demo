@@ -1,4 +1,4 @@
-const { Server } = require("socket.id");
+const { Server } = require("socket.io");
 const ChatService = require("../services/chatServices");
 const ChatController = require("./ChatController");
 
