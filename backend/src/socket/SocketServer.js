@@ -4,7 +4,11 @@ const ChatController = require("./ChatController");
 
 class SocketServer {
     constructor(httpServer) {
-        this.io = new Server(httpServer);
+        this.io = new Server(httpServer, {
+            cors: {
+                origin: "*"
+            }
+        });
         this.chatService = new ChatService();
         this.chatController = new ChatController(this.io, this.chatService);
     }
